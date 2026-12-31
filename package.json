@@ -1,8 +1,8 @@
 {
-  "name": "planner-el-cruce",
+  "name": "planner-metas",
   "version": "1.0.0",
   "private": true,
-  "description": "Planner personal con seguimiento de metas y preparación para una carrera de montaña",
+  "description": "Planner personal: día, metas, eventos, hábitos, comida y entrenamiento",
   "scripts": { "test": "node pruebas/planner.test.js" },
   "devDependencies": { "playwright": "^1.50.0" }
 }

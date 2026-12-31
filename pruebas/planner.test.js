@@ -12,7 +12,7 @@ const mk=async(h,w=390)=>{const c=await b.newContext({viewport:{width:w,height:8
 const A=(n,x)=>{if(!x)errs.push('FALLA '+n);console.log(x?'ok':'FALLA',n)};
 const p=await mk('');const tab=t=>p.click(`nav [data-t=${t}]`),txt=()=>p.locator('#app').innerText();
 A('cuenta regresiva',(await txt()).includes('261'));
-await tab('cruce');await p.click('[data-a=newr][data-n="3"]');await p.fill('#rt','Fondo suave');await p.fill('#rkm','10');await p.click('dialog .go');
+await tab('entreno');await p.click('[data-a=newr][data-n="3"]');await p.fill('#rt','Fondo suave');await p.fill('#rkm','10');await p.click('dialog .go');
 await tab('hoy');A('rutina en hoy',(await txt()).includes('Fondo suave'));
 await p.click('[data-a=plan]');A('prellenado',await p.inputValue('#wkm')=='10');await p.fill('#wkm','10,5');await p.fill('#wmin','70');await p.fill('#wup','300');await p.selectOption('#wr','7');await p.selectOption('#wp','5');await p.selectOption('#wz','shoe-1');await p.click('dialog .go');
 A('plan cumplido',!(await txt()).includes('de tu rutina')&&(await txt()).includes('10,5 km'));
@@ -28,14 +28,27 @@ await p.setInputFiles('#cam',{name:'x.txt',mimeType:'image/png',buffer:Buffer.fr
 await p.setInputFiles('#cam',{name:'x.png',mimeType:'image/png',buffer:png});await p.click('dialog [data-a=close]');await p.waitForTimeout(400);A('cancelar foto',!(await p.isVisible('dialog')));
 await p.click('[data-a=newm]');await p.click('[data-a=est]');await p.fill('#mt','milanesa');await p.click('[data-a=est]');await p.waitForTimeout(400);A('estimar texto',await p.inputValue('#m-p')=='38');await p.click('dialog [data-a=close]');
 await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:out+'n2.png',fullPage:true});
-await tab('cruce');await p.click('[data-a=exp][data-t=run]');await p.click('[data-a=exp][data-t=gym]');await p.click('[data-a=hito] >> nth=0');
+await tab('entreno');await p.click('[data-a=exp][data-t=run]');await p.click('[data-a=exp][data-t=gym]');
 const D=await p.evaluate(()=>Object.entries(__s).filter(([k])=>k.includes('/2027-03')).map(x=>x[1]));const nr=D.filter(d=>Object.values(d.works||{}).some(w=>w.k=='Correr')).length;A('corrí '+nr,(await txt()).includes('Corrí '+nr+' días'));
 A('desglose',(await txt()).includes('Peso muerto'));await p.screenshot({path:out+'n3.png',fullPage:true});
-await p.selectOption('#race','2027-12-06');A('grupo',(await txt()).includes('263'));await p.click('[data-a=mon][data-n="-1"]');A('mes anterior',(await txt()).includes('Febrero'));
-await p.fill('#zt','Nueva');await p.fill('#zm','500');await p.click('[data-f=shoe] button');await p.click('[data-a=gear] >> nth=0');
+await p.click('[data-a=mon][data-n="-1"]');A('mes anterior',(await txt()).includes('Febrero'));
+await p.fill('#zt','Nueva');await p.fill('#zm','500');await p.click('[data-f=shoe] button');
 await tab('coach');await p.click('[data-a=ask] >> nth=0');await p.waitForTimeout(200);A('coach',(await p.evaluate(()=>__p)).includes('kmPorSemana'));
 await tab('notas');await p.click('[data-a=tab][data-t=ajustes] >> nth=0');await p.fill('#s-kcal','2500');await p.click('h1');await tab('hoy');A('objetivo',(await txt()).includes('de 2500')||(await txt()).includes('de 2.500'));
 await tab('metas');await p.click('[data-a=newg] >> nth=0');await p.fill('#gt','Subir');await p.fill('#gn','20000');await p.fill('#gu','m');await p.selectOption('#gs','up');await p.fill('#gf','2027-03-18');await p.click('dialog .go');A('meta desnivel',(await txt()).includes('300'));
-const ov=[];for(const t of['hoy','cruce','semana','metas','coach','notas']){await tab(t);for(const w of[360,720,1200]){await p.setViewportSize({width:w,height:800});if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))ov.push(t+w)}if(t=='cruce')await p.screenshot({path:out+'n5.png'})}
-const e=await mk('#vacio',360);await e.click('nav [data-t=cruce]');await e.screenshot({path:out+'n4.png',fullPage:true});A('vacío',(await e.locator('#app').innerText()).includes('Corrí 0 días'));
+await p.click('[data-a=exp][data-t=ecruce]');await p.selectOption('#race','2027-12-06');A('grupo',(await txt()).includes('263'));await p.click('[data-a=evt][data-b=gear] >> nth=0');
+await p.click('[data-a=newe]');await p.click('[data-a=evn][data-t=Viaje]');await p.fill('#vt','Viaje a <i>Chile</i>');await p.fill('#vd','2027-04-10');await p.click('dialog .go');
+await p.fill('[data-f=hito] input >> nth=0','Sacar pasajes');await p.fill('[data-f=hito] input[type=date]','2027-03-20');await p.click('[data-f=hito] button');await p.fill('[data-f=gear] input','Pasaporte');await p.click('[data-f=gear] button');await p.click('[data-a=evt][data-b=gear][data-e^=event]');
+A('evento propio',(await txt()).includes('Viaje a <i>Chile</i>')&&(await txt()).includes('Pasaporte'));await tab('hoy');A('evento más cercano en hoy',(await txt()).includes('23')&&(await txt()).includes('Sacar pasajes'));
+await tab('semana');A('fecha en semana',(await txt()).includes('Sacar pasajes'));await tab('hoy');
+await p.fill('#nt','9:00 Reunión de equipo');await p.keyboard.press('Enter');await p.click('[data-a=edit] >> nth=0');await p.check('#er');await p.click('dialog .go');A('sin duplicar',await p.locator('[data-a=edit]').count()==1);
+for(let i=0;i<7;i++)await p.click('[data-a=go][data-n="1"]');A('se repite',(await txt()).includes('Reunión de equipo'));await p.click('[data-a=task]');A('marcar repetida',await p.getAttribute('[data-a=task]','aria-pressed')=='true');
+for(let i=0;i<7;i++)await p.click('[data-a=go][data-n="1"]');await p.click('[data-a=edit]');await p.click('[data-a=tmrw]');A('mover solo una',!(await p.locator('[data-a=edit]').count()));
+for(let i=0;i<7;i++)await p.click('[data-a=go][data-n="1"]');await p.click('[data-a=edit]');await p.uncheck('#er');await p.click('dialog .go');for(let i=0;i<7;i++)await p.click('[data-a=go][data-n="1"]');A('dejar de repetir',!(await p.locator('[data-a=edit]').count()));await p.click('[data-a=go][data-n="0"]');
+await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:out+'n6.png',fullPage:true});
+await tab('metas');await p.click('[data-a=dele][data-id=cruce]');A('quitar El Cruce',!(await txt()).includes('El Cruce'));await p.click('#toast button');A('deshacer',(await txt()).includes('El Cruce'));await p.click('[data-a=exp][data-t=ecruce]');await p.screenshot({path:out+'n7.png',fullPage:true});
+await tab('notas');await p.click('#app [data-a=tab][data-t=ajustes]');for(const m of['ent','sup','com','agua','sue','hab'])await p.click(`[data-a=mod][data-id=${m}]`);await tab('hoy');A('solo plan',!/Suplementos|Comida|Sueño|Gym|Hábitos/.test(await txt())&&!(await p.locator('nav [data-t=entreno]').count()));await p.screenshot({path:out+'n8.png',fullPage:true});
+await tab('notas');await p.click('#app [data-a=tab][data-t=ajustes]');for(const m of['ent','sup','com','agua','sue','hab'])await p.click(`[data-a=mod][data-id=${m}]`);
+const ov=[];for(const t of['hoy','entreno','semana','metas','coach','notas']){await tab(t);for(const w of[360,720,1200]){await p.setViewportSize({width:w,height:800});if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))ov.push(t+w)}if(t=='metas')await p.screenshot({path:out+'n5.png'})}
+const e=await mk('#vacio',360);await e.click('nav [data-t=entreno]');await e.screenshot({path:out+'n4.png',fullPage:true});A('vacío',(await e.locator('#app').innerText()).includes('Corrí 0 días'));
 console.log('Errores:',errs,'Desbordes:',ov);await b.close();if(errs.length||ov.length)process.exit(1)})().catch(e=>{console.log(e);process.exit(1)})
