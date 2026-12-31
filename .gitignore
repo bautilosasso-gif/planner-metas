@@ -1,0 +1,5 @@
+node_modules/
+pruebas/capturas/
+package-lock.json
+.DS_Store
+.env*
